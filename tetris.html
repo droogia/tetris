@@ -296,7 +296,7 @@
       <div class="card-label">Options</div>
       <label><input type="checkbox" id="opt-next" checked> Next piece</label>
       <label><input type="checkbox" id="opt-ghost" checked> Shadow block</label>
-      <label><input type="checkbox" id="opt-stray"> Stray pieces</label>
+      <label><input type="checkbox" id="opt-stray"> Stray squares</label>
     </div>
 
     <div class="card controls">
@@ -316,7 +316,7 @@
    TETRIS  —  single-file, zero-dependency
    ═══════════════════════════════════════════════ */
 
-const VERSION = 'v001.1';
+const VERSION = 'v001.2';
 
 // ── Constants ──────────────────────────────────
 const COLS       = 10;
@@ -334,6 +334,7 @@ const COLORS = {
   Z: '#ff1744',
   J: '#2979ff',
   L: '#ff6d00',
+  G: '#8a8a8a',   // stray squares
 };
 
 // Piece definitions — [rotation0, rotation1, …]
@@ -397,6 +398,9 @@ const QUESTION_MARK = [
 const PIECE_KEYS  = Object.keys(PIECES);
 const SCORE_TABLE = [0, 100, 300, 500, 800];   // 0–4 lines
 const LINES_PER_LEVEL = 10;
+const STRAY_ROWS = 3;   // stray squares land in this many rows above the stack
+const STRAY_MIN  = 2;   // squares added per single-row clear: min…
+const STRAY_MAX  = 4;   // …max
 
 // ── Storage helpers (localStorage can be unavailable) ──
 function loadSetting(key, fallback) {
@@ -554,32 +558,31 @@ function clearLines() {
 
   addPoints(SCORE_TABLE[cleared] * level);   // also refreshes the UI
 
-  // Stray piece: clearing just one row drops a random piece onto the stack
-  if (cleared === 1 && strayOn) addStrayPiece();
+  // Stray squares: clearing just one row scatters a few single squares
+  if (cleared === 1 && strayOn) addStraySquares();
 }
 
-// Drop a random piece, random rotation, at a random free column,
-// straight onto the stack (as if hard-dropped). Called before the
-// next piece spawns, so it never overlaps the active piece.
-function addStrayPiece() {
-  const stray = {
-    key: PIECE_KEYS[Math.floor(Math.random() * PIECE_KEYS.length)],
-    rot: Math.floor(Math.random() * 4),
-  };
-  const startRow = 1;
-  const freeCols = [];
-  for (let c = 0; c < COLS; c++) {
-    if (!collides(stray, startRow, c, stray.rot)) freeCols.push(c);
+// Stray squares: scatter a few single grey squares at random empty cells
+// in the 3 rows just above the highest block (or just above the floor if
+// the board is empty). Like garbage from an opponent in the arcade versus
+// modes, but here it comes from nowhere. They float where they land and
+// are cleared like any other block. Called before the next piece spawns.
+function addStraySquares() {
+  let top = TOTAL_ROWS;                       // highest occupied row
+  for (let r = 0; r < TOTAL_ROWS; r++) {
+    if (board[r].some(c => c !== null)) { top = r; break; }
   }
-  if (freeCols.length === 0) return;
-
-  const col = freeCols[Math.floor(Math.random() * freeCols.length)];
-  let row = startRow;
-  while (!collides(stray, row + 1, col, stray.rot)) row++;
-
-  for (const [dr, dc] of PIECES[stray.key][stray.rot]) {
-    const r = row + dr;
-    if (r >= 0) board[r][col + dc] = stray.key;
+  const firstRow = Math.max(HIDDEN, top - STRAY_ROWS);
+  const empty = [];
+  for (let r = firstRow; r < top; r++) {
+    for (let c = 0; c < COLS; c++) {
+      if (!board[r][c]) empty.push([r, c]);
+    }
+  }
+  let n = STRAY_MIN + Math.floor(Math.random() * (STRAY_MAX - STRAY_MIN + 1));
+  while (n-- > 0 && empty.length > 0) {
+    const [r, c] = empty.splice(Math.floor(Math.random() * empty.length), 1)[0];
+    board[r][c] = 'G';
   }
 }
 
