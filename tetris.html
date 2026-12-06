@@ -21,9 +21,6 @@
     --text-dim:  #666;
     --mono:      'Share Tech Mono', monospace;
     --sans:      'DM Sans', sans-serif;
-    --cell:      30px;
-    --cols:      10;
-    --rows:      20;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -37,9 +34,9 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0;
+    padding: 20px 0;
     user-select: none;
-    overflow: hidden;
+    overflow: auto;
   }
 
   /* Subtle scanline overlay */
@@ -61,17 +58,17 @@
   /* ── HEADER LOGO ── */
   header {
     font-family: var(--mono);
-    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
     letter-spacing: 0.35em;
     color: var(--accent);
     text-shadow: 0 0 24px var(--accent-glow), 0 0 60px var(--accent-glow);
-    margin-bottom: 20px;
+    margin-bottom: 30px;
     position: relative;
   }
   header::after {
     content: '';
     position: absolute;
-    bottom: -6px;
+    bottom: -9px;
     left: 0; right: 0;
     height: 1px;
     background: linear-gradient(90deg, transparent, var(--accent), transparent);
@@ -80,7 +77,7 @@
   /* ── MAIN LAYOUT ── */
   #layout {
     display: flex;
-    gap: 20px;
+    gap: 30px;
     align-items: flex-start;
   }
 
@@ -98,60 +95,88 @@
 
   /* ── SIDE PANELS ── */
   .panel {
-    width: 130px;
+    width: 195px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    align-items: stretch;
+    gap: 21px;
   }
 
   .card {
     background: var(--bg2);
     border: 1px solid var(--border);
-    padding: 12px 14px;
+    padding: 18px 21px;
   }
   .card-label {
     font-family: var(--mono);
-    font-size: 0.6rem;
+    font-size: 0.9rem;
     letter-spacing: 0.2em;
     color: var(--accent-dim);
     text-transform: uppercase;
-    margin-bottom: 6px;
+    margin-bottom: 9px;
   }
   .card-value {
     font-family: var(--mono);
-    font-size: 1.3rem;
+    font-size: 1.95rem;
     color: var(--accent);
     text-shadow: 0 0 10px var(--accent-glow);
+  }
+
+  /* version tag, sitting just above the Next card */
+  #version {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    color: #4a4a4a;
+    text-align: right;
+    margin-bottom: -15px;   /* tuck it close to the Next card */
   }
 
   /* next-piece canvas */
   #next-canvas {
     display: block;
     background: var(--bg3);
-    margin-top: 4px;
+    margin-top: 6px;
   }
 
   /* ── CONTROLS INFO ── */
   .controls {
-    font-size: 0.7rem;
+    font-size: 1.05rem;
     color: var(--text-dim);
     line-height: 1.9;
   }
   .controls span {
     font-family: var(--mono);
     color: var(--text);
-    font-size: 0.68rem;
+    font-size: 1.02rem;
+  }
+
+  /* ── OPTIONS (checkboxes) ── */
+  .options label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.02rem;
+    color: var(--text);
+    line-height: 1.9;
+    cursor: pointer;
+  }
+  .options input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
   }
 
   /* ── BUTTONS ── */
   .btn {
     font-family: var(--mono);
-    font-size: 0.72rem;
+    font-size: 1.08rem;
     letter-spacing: 0.1em;
     background: transparent;
     color: var(--accent);
     border: 1px solid var(--accent-dim);
-    padding: 8px 10px;
+    padding: 12px 15px;
     cursor: pointer;
     width: 100%;
     text-transform: uppercase;
@@ -172,29 +197,29 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 14px;
+    gap: 21px;
     z-index: 10;
   }
   #overlay.hidden { display: none; }
   #overlay-title {
     font-family: var(--mono);
-    font-size: 1.4rem;
+    font-size: 2.1rem;
     letter-spacing: 0.2em;
     color: var(--accent);
     text-shadow: 0 0 20px var(--accent-glow);
   }
   #overlay-sub {
-    font-size: 0.78rem;
+    font-size: 1.17rem;
     color: var(--text-dim);
   }
   #overlay-btn {
     font-family: var(--mono);
-    font-size: 0.8rem;
+    font-size: 1.2rem;
     letter-spacing: 0.12em;
     background: var(--accent);
     color: #0f0f0f;
     border: none;
-    padding: 10px 28px;
+    padding: 15px 42px;
     cursor: pointer;
     text-transform: uppercase;
     font-weight: 700;
@@ -205,8 +230,8 @@
   /* ── LEVEL INDICATOR ── */
   #level-bar-wrap {
     background: var(--bg3);
-    height: 4px;
-    margin-top: 4px;
+    height: 6px;
+    margin-top: 6px;
     position: relative;
     overflow: hidden;
   }
@@ -226,7 +251,7 @@
 <div id="layout">
 
   <!-- LEFT PANEL -->
-  <div class="panel" style="align-items:stretch;">
+  <div class="panel">
     <div class="card">
       <div class="card-label">Score</div>
       <div class="card-value" id="score-val">0</div>
@@ -257,14 +282,22 @@
   </div>
 
   <!-- RIGHT PANEL -->
-  <div class="panel" style="align-items:stretch;">
+  <div class="panel">
+    <div id="version"></div>
     <div class="card">
       <div class="card-label">Next</div>
-      <canvas id="next-canvas" width="100" height="80"></canvas>
+      <canvas id="next-canvas" width="150" height="105"></canvas>
     </div>
 
     <button class="btn" id="pause-btn">Pause</button>
     <button class="btn" id="restart-btn">Restart</button>
+
+    <div class="card options">
+      <div class="card-label">Options</div>
+      <label><input type="checkbox" id="opt-next" checked> Next piece</label>
+      <label><input type="checkbox" id="opt-ghost" checked> Shadow block</label>
+      <label><input type="checkbox" id="opt-stray"> Stray pieces</label>
+    </div>
 
     <div class="card controls">
       <div class="card-label">Controls</div>
@@ -283,10 +316,13 @@
    TETRIS  —  single-file, zero-dependency
    ═══════════════════════════════════════════════ */
 
+const VERSION = 'v001.1';
+
 // ── Constants ──────────────────────────────────
 const COLS       = 10;
 const ROWS       = 20;
-const CELL       = 30;          // px
+const CELL       = 45;          // px (board cell)
+const NEXT_CELL  = 33;          // px (cell in the Next preview)
 const HIDDEN     = 2;           // rows above visible board
 const TOTAL_ROWS = ROWS + HIDDEN;
 
@@ -347,9 +383,31 @@ const PIECES = {
   ],
 };
 
+// Dim blocky '?' shown in the Next box when the preview is disabled
+const QUESTION_MARK = [
+  '.###.',
+  '#...#',
+  '....#',
+  '...#.',
+  '..#..',
+  '.....',
+  '..#..',
+];
+
 const PIECE_KEYS  = Object.keys(PIECES);
 const SCORE_TABLE = [0, 100, 300, 500, 800];   // 0–4 lines
 const LINES_PER_LEVEL = 10;
+
+// ── Storage helpers (localStorage can be unavailable) ──
+function loadSetting(key, fallback) {
+  try {
+    const v = localStorage.getItem(key);
+    return v === null ? fallback : v;
+  } catch (e) { return fallback; }
+}
+function saveSetting(key, value) {
+  try { localStorage.setItem(key, value); } catch (e) { /* ignore */ }
+}
 
 // ── DOM refs ────────────────────────────────────
 const boardCanvas  = document.getElementById('board');
@@ -367,16 +425,29 @@ const hiEl         = document.getElementById('hi-val');
 const levelBar     = document.getElementById('level-bar');
 const pauseBtn     = document.getElementById('pause-btn');
 const restartBtn   = document.getElementById('restart-btn');
+const optNext      = document.getElementById('opt-next');
+const optGhost     = document.getElementById('opt-ghost');
+const optStray     = document.getElementById('opt-stray');
+
+document.getElementById('version').textContent = VERSION;
 
 // Size canvas
 boardCanvas.width  = COLS * CELL;
 boardCanvas.height = ROWS * CELL;
 
+// ── Options ─────────────────────────────────────
+let showNext  = loadSetting('tetris_opt_next',  '1') === '1';
+let showGhost = loadSetting('tetris_opt_ghost', '1') === '1';
+let strayOn   = loadSetting('tetris_opt_stray', '0') === '1';
+optNext.checked  = showNext;
+optGhost.checked = showGhost;
+optStray.checked = strayOn;
+
 // ── Game state ──────────────────────────────────
 let board, piece, nextPiece;
 let score, lines, level, hiScore;
 let paused, gameOver, started;
-let dropTimer, dropInterval;
+let dropInterval;
 let animId;
 let lastTime;
 let accumulated;
@@ -391,7 +462,7 @@ function initGame() {
   gameOver     = false;
   accumulated  = 0;
   dropInterval = levelToInterval(level);
-  hiScore      = parseInt(localStorage.getItem('tetris_hi') || '0', 10);
+  hiScore      = parseInt(loadSetting('tetris_hi', '0'), 10) || 0;
 
   nextPiece = randomPiece();
   spawnPiece();
@@ -420,6 +491,19 @@ function spawnPiece() {
   if (collides(piece, piece.row, piece.col, piece.rot)) {
     endGame();
   }
+}
+
+// ── Scoring ─────────────────────────────────────
+// Every point goes through here, so the display and the high score
+// are always up to date (drop points included).
+function addPoints(n) {
+  if (n <= 0) return;
+  score += n;
+  if (score > hiScore) {
+    hiScore = score;
+    saveSetting('tetris_hi', hiScore);
+  }
+  updateUI();
 }
 
 // ── Collision / Board helpers ────────────────────
@@ -460,7 +544,6 @@ function clearLines() {
   if (cleared === 0) return;
 
   lines += cleared;
-  score += SCORE_TABLE[cleared] * level;
 
   // Level up
   const newLevel = Math.floor(lines / LINES_PER_LEVEL) + 1;
@@ -469,11 +552,35 @@ function clearLines() {
     dropInterval = levelToInterval(level);
   }
 
-  if (score > hiScore) {
-    hiScore = score;
-    localStorage.setItem('tetris_hi', hiScore);
+  addPoints(SCORE_TABLE[cleared] * level);   // also refreshes the UI
+
+  // Stray piece: clearing just one row drops a random piece onto the stack
+  if (cleared === 1 && strayOn) addStrayPiece();
+}
+
+// Drop a random piece, random rotation, at a random free column,
+// straight onto the stack (as if hard-dropped). Called before the
+// next piece spawns, so it never overlaps the active piece.
+function addStrayPiece() {
+  const stray = {
+    key: PIECE_KEYS[Math.floor(Math.random() * PIECE_KEYS.length)],
+    rot: Math.floor(Math.random() * 4),
+  };
+  const startRow = 1;
+  const freeCols = [];
+  for (let c = 0; c < COLS; c++) {
+    if (!collides(stray, startRow, c, stray.rot)) freeCols.push(c);
   }
-  updateUI();
+  if (freeCols.length === 0) return;
+
+  const col = freeCols[Math.floor(Math.random() * freeCols.length)];
+  let row = startRow;
+  while (!collides(stray, row + 1, col, stray.rot)) row++;
+
+  for (const [dr, dc] of PIECES[stray.key][stray.rot]) {
+    const r = row + dr;
+    if (r >= 0) board[r][col + dc] = stray.key;
+  }
 }
 
 // ── Movement ────────────────────────────────────
@@ -495,8 +602,7 @@ function rotate() {
 function softDrop() {
   if (!collides(piece, piece.row + 1, piece.col, piece.rot)) {
     piece.row++;
-    score++;
-    scoreEl.textContent = score;
+    addPoints(1);
   } else {
     lock();
   }
@@ -509,7 +615,7 @@ function hardDrop() {
     piece.row++;
     dropped++;
   }
-  score += dropped * 2;
+  addPoints(dropped * 2);
   lock();
   accumulated = 0;
 }
@@ -538,7 +644,7 @@ function gameLoop(ts) {
         lock();
       }
     }
-    draw();
+    if (!gameOver) draw();
   }
 }
 
@@ -550,30 +656,33 @@ function startLoop() {
 }
 
 // ── Drawing ─────────────────────────────────────
-function drawCell(cx, x, y, key, alpha) {
-  const color = COLORS[key];
+function drawBlock(cx, x, y, size, color, alpha) {
+  const bev = Math.max(2, Math.round(size * 0.13));
   cx.save();
   cx.globalAlpha = alpha !== undefined ? alpha : 1;
 
   // Fill
   cx.fillStyle = color;
-  cx.fillRect(x + 1, y + 1, CELL - 2, CELL - 2);
+  cx.fillRect(x + 1, y + 1, size - 2, size - 2);
 
   // Highlight (top-left bevel)
   cx.fillStyle = 'rgba(255,255,255,0.18)';
-  cx.fillRect(x + 1, y + 1, CELL - 2, 4);
-  cx.fillRect(x + 1, y + 1, 4, CELL - 2);
+  cx.fillRect(x + 1, y + 1, size - 2, bev);
+  cx.fillRect(x + 1, y + 1, bev, size - 2);
 
   // Shadow (bottom-right bevel)
   cx.fillStyle = 'rgba(0,0,0,0.35)';
-  cx.fillRect(x + 1, y + CELL - 5, CELL - 2, 4);
-  cx.fillRect(x + CELL - 5, y + 1, 4, CELL - 2);
+  cx.fillRect(x + 1, y + size - 1 - bev, size - 2, bev);
+  cx.fillRect(x + size - 1 - bev, y + 1, bev, size - 2);
 
   cx.restore();
 }
 
-function draw() {
-  // Background
+function drawCell(cx, x, y, key, alpha) {
+  drawBlock(cx, x, y, CELL, COLORS[key], alpha);
+}
+
+function drawEmptyBoard() {
   ctx.fillStyle = '#161616';
   ctx.fillRect(0, 0, boardCanvas.width, boardCanvas.height);
 
@@ -585,6 +694,10 @@ function draw() {
       ctx.strokeRect(c * CELL, r * CELL, CELL, CELL);
     }
   }
+}
+
+function draw() {
+  drawEmptyBoard();
 
   // Locked cells
   for (let r = HIDDEN; r < TOTAL_ROWS; r++) {
@@ -595,14 +708,16 @@ function draw() {
     }
   }
 
-  // Ghost piece
-  const gr = ghostRow();
-  if (gr !== piece.row) {
-    for (const [dr, dc] of cells(piece)) {
-      const r = gr + dr - HIDDEN;
-      const c = piece.col + dc;
-      if (r >= 0 && r < ROWS && c >= 0 && c < COLS) {
-        drawCell(ctx, c * CELL, r * CELL, piece.key, 0.2);
+  // Ghost (shadow) piece
+  if (showGhost) {
+    const gr = ghostRow();
+    if (gr !== piece.row) {
+      for (const [dr, dc] of cells(piece)) {
+        const r = gr + dr - HIDDEN;
+        const c = piece.col + dc;
+        if (r >= 0 && r < ROWS && c >= 0 && c < COLS) {
+          drawCell(ctx, c * CELL, r * CELL, piece.key, 0.2);
+        }
       }
     }
   }
@@ -618,23 +733,40 @@ function draw() {
 }
 
 function drawNext() {
-  const NC = nextCanvas.width;
+  const NW = nextCanvas.width;
   const NH = nextCanvas.height;
   nCtx.fillStyle = '#1c1c1c';
-  nCtx.fillRect(0, 0, NC, NH);
+  nCtx.fillRect(0, 0, NW, NH);
+
+  if (!showNext) {
+    // Dim blocky '?'
+    const px = 14;
+    const qw = QUESTION_MARK[0].length * px;
+    const qh = QUESTION_MARK.length * px;
+    const ox = Math.round((NW - qw) / 2);
+    const oy = Math.round((NH - qh) / 2);
+    QUESTION_MARK.forEach((line, r) => {
+      [...line].forEach((ch, c) => {
+        if (ch === '#') drawBlock(nCtx, ox + c * px, oy + r * px, px, '#444');
+      });
+    });
+    return;
+  }
+
+  if (!nextPiece) return;
 
   const s    = PIECES[nextPiece.key][0];
   const rows = s.map(([r]) => r);
   const cols = s.map(([, c]) => c);
   const minR = Math.min(...rows), maxR = Math.max(...rows);
   const minC = Math.min(...cols), maxC = Math.max(...cols);
-  const pw   = (maxC - minC + 1) * CELL;
-  const ph   = (maxR - minR + 1) * CELL;
-  const ox   = (NC - pw) / 2 - minC * CELL;
-  const oy   = (NH - ph) / 2 - minR * CELL;
+  const pw   = (maxC - minC + 1) * NEXT_CELL;
+  const ph   = (maxR - minR + 1) * NEXT_CELL;
+  const ox   = (NW - pw) / 2 - minC * NEXT_CELL;
+  const oy   = (NH - ph) / 2 - minR * NEXT_CELL;
 
   for (const [dr, dc] of s) {
-    drawCell(nCtx, ox + dc * CELL, oy + dr * CELL, nextPiece.key);
+    drawBlock(nCtx, ox + dc * NEXT_CELL, oy + dr * NEXT_CELL, NEXT_CELL, COLORS[nextPiece.key]);
   }
 }
 
@@ -675,10 +807,10 @@ document.addEventListener('keydown', e => {
   switch (e.code) {
     case 'ArrowLeft':  e.preventDefault(); moveLeft();   draw(); break;
     case 'ArrowRight': e.preventDefault(); moveRight();  draw(); break;
-    case 'ArrowDown':  e.preventDefault(); softDrop();   draw(); break;
+    case 'ArrowDown':  e.preventDefault(); softDrop();   if (!gameOver) draw(); break;
     case 'ArrowUp':
     case 'KeyZ':       e.preventDefault(); rotate();     draw(); break;
-    case 'Space':      e.preventDefault(); hardDrop();   draw(); break;
+    case 'Space':      e.preventDefault(); hardDrop();   if (!gameOver) draw(); break;
     case 'KeyP':       e.preventDefault(); togglePause();        break;
   }
 });
@@ -696,24 +828,40 @@ function togglePause() {
   }
 }
 
-pauseBtn.addEventListener('click', togglePause);
-
-restartBtn.addEventListener('click', () => {
+function newGame() {
   cancelAnimationFrame(animId);
   started = true;
   initGame();
   startLoop();
+}
+
+pauseBtn.addEventListener('click', togglePause);
+restartBtn.addEventListener('click', newGame);
+overlayBtn.addEventListener('click', () => {
+  if (paused) { togglePause(); return; }
+  newGame();
 });
 
-overlayBtn.addEventListener('click', () => {
-  if (paused) {
-    togglePause();
-    return;
-  }
-  cancelAnimationFrame(animId);
-  started = true;
-  initGame();
-  startLoop();
+// Options
+optNext.addEventListener('change', () => {
+  showNext = optNext.checked;
+  saveSetting('tetris_opt_next', showNext ? '1' : '0');
+  drawNext();
+});
+optGhost.addEventListener('change', () => {
+  showGhost = optGhost.checked;
+  saveSetting('tetris_opt_ghost', showGhost ? '1' : '0');
+  if (started && !gameOver) draw();
+});
+optStray.addEventListener('change', () => {
+  strayOn = optStray.checked;
+  saveSetting('tetris_opt_stray', strayOn ? '1' : '0');
+});
+
+// Buttons and checkboxes give focus back to the page after a click,
+// so Space / arrows keep controlling the game instead of the control.
+document.querySelectorAll('button, input[type="checkbox"]').forEach(el => {
+  el.addEventListener('click', () => el.blur());
 });
 
 // ── Boot ─────────────────────────────────────────
@@ -721,15 +869,11 @@ overlayBtn.addEventListener('click', () => {
   started  = false;
   gameOver = false;
   paused   = false;
-  hiScore  = parseInt(localStorage.getItem('tetris_hi') || '0', 10);
+  hiScore  = parseInt(loadSetting('tetris_hi', '0'), 10) || 0;
   hiEl.textContent = hiScore.toLocaleString();
 
-  // Draw an empty board as preview
-  boardCanvas.width  = COLS * CELL;
-  boardCanvas.height = ROWS * CELL;
-  ctx.fillStyle = '#161616';
-  ctx.fillRect(0, 0, boardCanvas.width, boardCanvas.height);
-
+  drawEmptyBoard();
+  drawNext();
   showOverlay('TETRIS', 'Ready to play?', 'START');
 })();
 </script>

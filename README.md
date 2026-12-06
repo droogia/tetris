@@ -1,5 +1,7 @@
 # TETRIS
 
+**Version 001.1**
+
 A classic falling-blocks game in a single, self-contained HTML file: dark theme, lime-green accent, subtle CRT scanlines. No build step, no libraries; just open it in a browser.
 
 **Live:** https://droogia.github.io/tetris/
@@ -9,11 +11,15 @@ A classic falling-blocks game in a single, self-contained HTML file: dark theme,
 ## Features
 
 - Standard 10 × 20 playfield with the seven tetrominoes (I, O, T, S, Z, J, L), each in its own colour with a bevelled block look
-- **Ghost piece** showing where the current piece will land
+- **Ghost (shadow) piece** showing where the current piece will land
 - **Next** piece preview
+- **Options** (saved in the browser):
+  - *Next piece*: show the next piece; when off, the box shows a dim blocky `?` (default on)
+  - *Shadow block*: show the ghost piece (default on)
+  - *Stray pieces*: clearing exactly **one** row drops a random piece (random rotation, random column) onto the stack (default off)
 - Simple wall kicks when rotating against a wall or other blocks
 - Score, lines, level (with a progress bar to the next level) and high score
-- High score kept in the browser (`localStorage`, key `tetris_hi`)
+- High score and options kept in the browser (`localStorage`, keys `tetris_hi`, `tetris_opt_next`, `tetris_opt_ghost`, `tetris_opt_stray`)
 - Pause / Resume and Restart buttons, start and game-over overlays
 
 ## Controls
@@ -58,8 +64,15 @@ Download `tetris.html` (and `favicon.ico` if you want the icon) and open it in a
 
 The main constants are at the top of the script in `tetris.html`:
 
-- `COLS`, `ROWS`, `CELL`: board size and cell size in pixels
+- `VERSION`: version string shown above the Next box
+- `COLS`, `ROWS`, `CELL`: board size and cell size in pixels (45 px)
+- `NEXT_CELL`: cell size in the Next preview
 - `COLORS`: piece colours
 - `SCORE_TABLE`: points for 0–4 cleared lines
 - `LINES_PER_LEVEL`: lines needed to level up
 - `levelToInterval()`: gravity speed per level
+
+## Changelog
+
+- **v001.1**: drop points (soft/hard drop) now update the score and high score immediately; version shown above the Next box; everything 50 % bigger; Next piece / Shadow block / Stray pieces checkboxes; Space and arrows keep controlling the game after clicking a button or checkbox
+- **v001.0**: first version
